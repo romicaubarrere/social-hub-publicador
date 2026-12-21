@@ -27,6 +27,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Instalar ffmpeg para las miniaturas
+        run: sudo apt-get install -y --no-install-recommends ffmpeg > /dev/null
       - name: Bajar el código del repo privado
         env:
           SOCIAL_HUB_TOKEN: ${{ secrets.SOCIAL_HUB_TOKEN }}
