@@ -16,13 +16,14 @@ on:
 permissions: {}
 
 concurrency:
-  group: publicar
+  # La corrida que espera la hora exacta va por su lado: «Publicar ahora» y las respuestas no quedan en fila detrás.
+  group: ${{ inputs.ventana == '65' && 'publicar-espera' || 'publicar' }}
   cancel-in-progress: false
 
 jobs:
   publicar:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 350
     steps:
       - uses: actions/setup-node@v4
         with:
@@ -51,5 +52,6 @@ jobs:
           META_IG_ID: ${{ secrets.META_IG_ID }}
           META_USERNAME: ${{ secrets.META_USERNAME }}
           WINDOW_MIN: ${{ inputs.ventana || '17' }}
+          SOLO_PUBLICAR: ${{ inputs.ventana == '65' && '1' || '' }}
           PUBLIC_LOG: '1'
         run: node src/cloud-runner.mjs
